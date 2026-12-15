@@ -1,0 +1,32 @@
+name: 'dbt_olist'
+version: '1.0.0'
+config-version: 2
+
+# harus sama dengan profiles.yml
+profile: 'dbt_olist'
+
+model-paths : ["models"]
+seed-paths : ["seeds"]
+macro-paths : ["macros"]
+snapshot-paths : ["snapshots"]
+test-paths : ["tests"]
+
+target-path : "target"
+clean-targets : ["target", "dbt_packages"]
+
+# # global variable
+# vars:
+#   start_date: ''
+
+models:
+  dbt_olist:
+    # module
+    # +post-hook: ""
+    staging: # hanya untuk menampung data dari sumber apa adanya
+      +materialized: view
+    intermediate: # untuk menyimpan data yang sudah ditransform/cleaning
+      +materialized: view
+    marts:  # untuk agregasi kepeluan analisa metriks bisnis
+      +materialized: table
+    example: # untuk contoh aja
+      +materialized: view
